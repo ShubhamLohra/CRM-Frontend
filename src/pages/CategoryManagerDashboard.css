@@ -1,0 +1,157 @@
+.coming-soon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 200px);
+  padding: 60px 24px;
+}
+
+.coming-soon-content {
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.coming-soon-icon-wrapper {
+  margin: 0 auto 32px;
+  width: 120px;
+  height: 120px;
+  position: relative;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.coming-soon-icon {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 16px rgba(236, 72, 153, 0.2));
+}
+
+.coming-soon-title {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+}
+
+.coming-soon-subtitle {
+  font-size: 1.125rem;
+  color: #64748b;
+  line-height: 1.7;
+  margin: 0 0 48px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.coming-soon-features {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+}
+
+.coming-soon-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transition: all 0.3s ease;
+  min-width: 140px;
+  animation: fadeIn 0.8s ease-out backwards;
+}
+
+.coming-soon-feature:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.coming-soon-feature:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.coming-soon-feature:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.coming-soon-feature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.15);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+  filter: grayscale(0.2);
+}
+
+.coming-soon-feature span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@media (max-width: 768px) {
+  .coming-soon-title {
+    font-size: 2.25rem;
+  }
+
+  .coming-soon-subtitle {
+    font-size: 1rem;
+    padding: 0 16px;
+  }
+
+  .coming-soon-features {
+    gap: 16px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .coming-soon-feature {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .coming-soon-icon-wrapper {
+    width: 100px;
+    height: 100px;
+  }
+}
+

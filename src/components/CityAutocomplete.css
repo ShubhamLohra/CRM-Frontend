@@ -1,0 +1,187 @@
+.city-autocomplete-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.city-autocomplete-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* Inherit styles from parent className when applied to wrapper */
+.city-autocomplete-wrapper.deal-field-input .city-autocomplete-input,
+.city-autocomplete-wrapper.venue-input .city-autocomplete-input,
+.city-autocomplete-wrapper.person-field-input .city-autocomplete-input {
+  width: 100%;
+}
+
+/* Apply form-input styles to the wrapper when form-input class is used */
+.city-autocomplete-wrapper.form-input {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  display: block;
+  width: 100%;
+  line-height: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* When form-input class is applied, remove all borders and default styles from the input */
+.city-autocomplete-wrapper.form-input input.form-input,
+.city-autocomplete-wrapper.form-input .form-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: none !important;
+  background: transparent !important;
+  font-size: 14px;
+  color: #111827;
+  line-height: 1.5;
+  box-sizing: border-box;
+  outline: none;
+  margin: 0;
+  box-shadow: none !important;
+  border-radius: 0;
+  height: auto;
+  min-height: auto;
+  vertical-align: top;
+}
+
+.city-autocomplete-wrapper.form-input:hover:not(:has(input:disabled)) {
+  border-color: #cbd5e1;
+  background: #fafbfc;
+}
+
+.city-autocomplete-wrapper.form-input:has(input:focus) {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: #fff;
+}
+
+.city-autocomplete-wrapper.form-input:has(input:disabled) {
+  background-color: #f9fafb;
+  opacity: 0.7;
+}
+
+/* Person field input styling */
+.city-autocomplete-wrapper.person-field-input {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  display: block;
+  width: 100%;
+  line-height: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.city-autocomplete-wrapper.person-field-input input.person-field-input,
+.city-autocomplete-wrapper.person-field-input .person-field-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: none !important;
+  background: transparent !important;
+  font-size: 13px;
+  color: #111827;
+  line-height: 1.4;
+  box-sizing: border-box;
+  outline: none;
+  margin: 0;
+  box-shadow: none !important;
+  border-radius: 0;
+  height: auto;
+  min-height: auto;
+  vertical-align: top;
+}
+
+.city-autocomplete-wrapper.person-field-input:hover:not(:has(input:disabled)) {
+  border-color: #cbd5e1;
+  background: #fafbfc;
+}
+
+.city-autocomplete-wrapper.person-field-input:has(input:focus) {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: #fff;
+}
+
+.city-autocomplete-wrapper.person-field-input:has(input:disabled) {
+  background-color: #f9fafb;
+  opacity: 0.7;
+}
+
+.city-autocomplete-input:focus {
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+}
+
+/* When input is read-only (dropdown mode), hide text caret and use pointer cursor */
+.city-autocomplete-wrapper input[readonly] {
+  caret-color: transparent;
+  cursor: pointer;
+}
+
+.city-autocomplete-input:disabled {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.city-autocomplete-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  z-index: 10000;
+  margin-top: 4px;
+}
+
+/* Ensure suggestions are visible in person detail page */
+.person-field-row .city-autocomplete-suggestions {
+  z-index: 10001;
+  position: fixed;
+  /* Position will be calculated dynamically via portal */
+}
+
+.city-autocomplete-suggestion {
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #374151;
+  transition: background-color 0.15s;
+}
+
+.city-autocomplete-suggestion:hover,
+.city-autocomplete-suggestion.highlighted {
+  background-color: #f3f4f6;
+}
+
+.city-autocomplete-suggestion:first-child {
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.city-autocomplete-suggestion:last-child {
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.city-autocomplete-clear {
+  font-style: italic;
+  color: #6b7280;
+  border-bottom: 1px solid #e5e7eb;
+}
+

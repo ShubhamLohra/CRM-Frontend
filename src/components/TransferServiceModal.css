@@ -1,0 +1,82 @@
+.transfer-service-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2200;
+  padding: 16px;
+}
+
+.transfer-service-modal {
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+.transfer-service-title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  color: #111827;
+}
+
+.transfer-service-subtitle {
+  margin: 10px 0 16px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.transfer-service-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.transfer-service-option {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.transfer-service-option.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.transfer-service-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.transfer-service-cancel,
+.transfer-service-continue {
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+}
+
+.transfer-service-cancel {
+  background: #fff;
+  color: #374151;
+}
+
+.transfer-service-continue {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}

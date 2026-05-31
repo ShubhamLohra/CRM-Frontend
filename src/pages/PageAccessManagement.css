@@ -1,0 +1,333 @@
+.page-access-management {
+  padding: 24px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.page-access-header {
+  margin-bottom: 24px;
+}
+
+.page-access-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #1a1a1a;
+}
+
+.page-access-header p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.page-access-filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.page-access-search {
+  flex: 1;
+  min-width: 250px;
+}
+
+.page-access-search-input {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.page-access-search-input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.page-access-role-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-access-role-filter label {
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.page-access-role-select {
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.page-access-role-select:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.page-access-message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.page-access-error-message {
+  background: #fee;
+  color: #c33;
+  border: 1px solid #fcc;
+}
+
+.page-access-success-message {
+  background: #efe;
+  color: #3c3;
+  border: 1px solid #cfc;
+}
+
+.page-access-table-wrapper {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: calc(100vh - 300px);
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+  position: relative;
+}
+
+.page-access-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+}
+
+.page-access-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f8f9fa;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.page-access-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  background: #f8f9fa;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.page-access-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+.page-access-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.page-access-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.page-access-user-col {
+  min-width: 200px;
+}
+
+.page-access-role-col {
+  min-width: 120px;
+}
+
+.page-access-page-col {
+  min-width: 100px;
+  text-align: center;
+}
+
+.page-access-actions-col {
+  min-width: 100px;
+}
+
+.page-access-user-cell {
+  min-width: 200px;
+}
+
+.page-access-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-access-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #3498db;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.page-access-user-name {
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 2px;
+}
+
+.page-access-user-email {
+  font-size: 12px;
+  color: #666;
+}
+
+.page-access-role-cell {
+  color: #555;
+  font-weight: 500;
+}
+
+.page-access-checkbox-cell {
+  text-align: center;
+  padding: 8px 16px;
+}
+
+.page-access-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.page-access-checkbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.page-access-checkbox-custom {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  transition: all 0.2s;
+}
+
+.page-access-checkbox:checked ~ .page-access-checkbox-custom {
+  background: #3498db;
+  border-color: #3498db;
+}
+
+.page-access-checkbox:checked ~ .page-access-checkbox-custom::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.page-access-checkbox:disabled ~ .page-access-checkbox-custom {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-access-checkbox:focus ~ .page-access-checkbox-custom {
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.page-access-actions-cell {
+  text-align: center;
+}
+
+.page-access-save-btn {
+  padding: 8px 16px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.page-access-save-btn:hover:not(:disabled) {
+  background: #2980b9;
+}
+
+.page-access-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.page-access-empty {
+  text-align: center;
+  padding: 48px;
+  color: #999;
+  font-style: italic;
+}
+
+.page-access-error {
+  padding: 24px;
+  text-align: center;
+}
+
+.page-access-error p {
+  color: #c33;
+  margin-bottom: 16px;
+}
+
+.page-access-error button {
+  padding: 10px 20px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.page-access-error button:hover {
+  background: #2980b9;
+}
+
+@media (max-width: 768px) {
+  .page-access-management {
+    padding: 16px;
+  }
+
+  .page-access-filters {
+    flex-direction: column;
+  }
+
+  .page-access-search {
+    min-width: 100%;
+  }
+}
+

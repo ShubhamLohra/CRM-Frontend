@@ -1,0 +1,3212 @@
+.deal-detail-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: #f8fafc;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Top Header Bar - Full Width */
+.deal-detail-header-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.deal-header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  max-width: none;
+}
+
+.deal-header-icon {
+  font-size: 24px;
+}
+
+.deal-header-name-input {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e293b;
+  outline: none;
+  padding: 6px 12px;
+  min-width: 200px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.deal-header-name-input:hover {
+  background: #f1f5f9;
+}
+
+.deal-header-name-input:focus {
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.deal-header-name-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+
+.deal-header-stage-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 4px;
+  position: relative;
+}
+
+.deal-header-pipeline-name {
+  font-weight: 500;
+  color: #3b82f6;
+}
+
+.deal-header-arrow {
+  color: #94a3af;
+}
+
+.deal-header-stage-name {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.deal-header-stage-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.deal-header-stage-display:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.deal-header-stage-display svg {
+  opacity: 0.6;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.deal-header-stage-display:hover svg {
+  opacity: 1;
+}
+
+.deal-header-stage-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  min-width: 220px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.deal-header-stage-dropdown-title {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.deal-header-stage-dropdown-item {
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #1e293b;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.deal-header-stage-dropdown-item:hover {
+  background-color: #f1f5f9;
+}
+
+.deal-header-stage-dropdown-item.active {
+  background-color: #eff6ff;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+/* Stage Timeline - Similar to Kanban board */
+.deal-header-stage-timeline {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 8px;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  width: 100%;
+  max-width: 100%;
+}
+
+.deal-header-stage-timeline-item {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: -12px;
+  /* RIGHT-pointing arrow */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 50%,
+    calc(100% - 12px) 100%,
+    0 100%,
+    12px 50%
+  );
+  z-index: 0;
+}
+
+.deal-header-stage-timeline-item:first-child {
+  border-radius: 8px 0 0 8px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 50%,
+    calc(100% - 12px) 100%,
+    0 100%
+  );
+  margin-left: 0;
+  margin-right: -12px;
+  z-index: 1;
+}
+
+.deal-header-stage-timeline-item:last-child {
+  border-radius: 0 8px 8px 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    12px 50%
+  );
+  margin-right: 0;
+  z-index: 0;
+  padding-left: 24px;
+}
+
+.deal-header-stage-timeline-item:not(:first-child):not(:last-child) {
+  padding-left: 24px;
+}
+
+.deal-header-stage-timeline-item.visited {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.deal-header-stage-timeline-item.current {
+  background: #ec4899;
+  color: white;
+  font-weight: 600;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.deal-header-stage-timeline-item:hover:not(.current) {
+  background: #cbd5e1;
+  color: #475569;
+  /* Removed transform to prevent breaking clip-path */
+}
+
+.deal-header-stage-timeline-item.current:hover {
+  background: #be185d;
+}
+
+.deal-header-stage-timeline-days {
+  white-space: nowrap;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+/* Stage Tooltip */
+.deal-header-stage-tooltip {
+  background: #1e293b;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  max-width: 250px;
+  z-index: 10001;
+}
+
+.deal-header-stage-tooltip-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: white;
+}
+
+.deal-header-stage-tooltip-content {
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.deal-header-stage-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 4px solid #1e293b;
+}
+
+.deal-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.deal-header-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deal-status-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.deal-status-btn-won {
+  background: #f472b6;
+  color: #fff;
+}
+
+.deal-status-btn-won:hover {
+  background: #db2777;
+}
+
+.deal-status-btn-lost {
+  background: #ef4444;
+  color: #fff;
+}
+
+.deal-status-btn-lost:hover {
+  background: #dc2626;
+}
+
+.deal-status-btn-reopen {
+  background: #fff;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.deal-status-btn-reopen:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.deal-status-btn-divert {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.deal-status-btn-divert:hover {
+  background: #2563eb;
+}
+
+.deal-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.deal-status-badge-won {
+  background: #f472b6;
+  color: #fff;
+}
+
+.deal-status-badge-lost {
+  background: #ef4444;
+  color: #fff;
+}
+
+.deal-deal-button-container {
+  position: relative;
+}
+
+.deal-deal-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: #374151;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.deal-deal-button:hover:not(:disabled) {
+  background: #1f2937;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.deal-deal-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.deal-deal-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  min-width: 200px;
+  overflow: hidden;
+}
+
+.deal-deal-dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  background: white;
+  border: none;
+  font-size: 14px;
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.deal-deal-dropdown-item:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.deal-deal-dropdown-item:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Owner Dropdown */
+.deal-owner-dropdown-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.deal-owner-button {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.deal-owner-button:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.deal-owner-button.deal-owner-readonly {
+  cursor: default;
+  pointer-events: none;
+}
+
+.deal-owner-button.deal-owner-readonly:hover {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.deal-owner-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  min-width: 280px;
+  max-width: 320px;
+  overflow: hidden;
+}
+
+.deal-owner-dropdown-title {
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.deal-owner-dropdown-search {
+  position: relative;
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.deal-owner-search-input {
+  width: 100%;
+  padding: 8px 12px 8px 36px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.deal-owner-search-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.deal-owner-dropdown-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.deal-owner-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.deal-owner-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.deal-owner-dropdown-item:hover {
+  background-color: #f8fafc;
+}
+
+.deal-owner-dropdown-item.selected {
+  background-color: #eff6ff;
+}
+
+.deal-owner-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.deal-owner-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1e293b;
+  margin-bottom: 2px;
+}
+
+.deal-owner-item-email {
+  font-size: 12px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deal-close-button {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #64748b;
+  cursor: pointer;
+  padding: 6px;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.deal-close-button:hover {
+  color: #1e293b;
+  background: #f1f5f9;
+}
+
+/* Main Content - Two Halves */
+.deal-detail-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Left Sidebar */
+.deal-detail-left {
+  flex: 0 0 30%;
+  background: #ffffff;
+  overflow-y: auto;
+  border-right: 1px solid #e2e8f0;
+  padding: 0;
+}
+
+.deal-detail-left-locked {
+  background: #f1f5f9;
+  position: relative;
+}
+
+.deal-detail-left-locked .deal-section {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.deal-locked-banner {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  background: #e2e8f0;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.deal-locked-banner-icon {
+  font-size: 14px;
+}
+
+.deal-locked-banner-text {
+  flex: 1;
+}
+
+.deal-locked-banner-btn {
+  border: 1px solid #ec4899;
+  background: #ffffff;
+  color: #be185d;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.deal-locked-banner-btn:hover {
+  background: #fdf2f8;
+}
+
+/* Sections */
+.deal-section {
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.deal-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  cursor: pointer;
+  background: #ffffff;
+  transition: background-color 0.2s;
+}
+
+.deal-section-header:hover {
+  background: #f8fafc;
+}
+
+.deal-section-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: #475569;
+  user-select: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.deal-section-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+}
+
+.deal-section-menu-container {
+  position: relative;
+}
+
+.deal-section-icon {
+  font-size: 16px;
+  cursor: pointer;
+  color: #64748b;
+  padding: 6px;
+  user-select: none;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.deal-section-icon:hover {
+  color: #1e293b;
+  background: #f1f5f9;
+}
+
+.deal-section-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 998;
+}
+
+.deal-section-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 999;
+  min-width: 200px;
+  overflow: hidden;
+}
+
+.deal-section-menu-item {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.deal-section-menu-item:hover {
+  background: #f1f5f9;
+}
+
+.deal-section-menu-item:not(:last-child) {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.deal-section-content {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #ffffff;
+}
+
+.deal-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0;
+}
+
+/* Summary read-only rows: same row as value/person, no hover “form” affordance */
+.deal-field-display--readonly {
+  cursor: default;
+}
+
+.deal-field-display--readonly:hover .deal-field-text {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+.deal-field-text--readonly {
+  cursor: default !important;
+  font-weight: 400 !important;
+  user-select: text;
+}
+
+.deal-field-text--readonly-muted {
+  color: #94a3b8 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+.deal-field-text--readonly:hover {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+.deal-field-label {
+  min-width: 140px;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.deal-field-icon {
+  font-size: 18px;
+  color: #64748b;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.deal-field-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+  background: #ffffff;
+  min-width: 200px;
+  text-align: left;
+  box-sizing: border-box;
+  color: #1e293b;
+}
+
+.deal-field-input:hover {
+  border-color: #cbd5e1;
+}
+
+.deal-field-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.deal-field-input::placeholder {
+  color: #94a3b8;
+}
+
+/* Hide spinner arrows on number inputs */
+.deal-field-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.deal-field-input[type="number"]::-webkit-outer-spin-button,
+.deal-field-input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.deal-field-with-edit {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.deal-edit-icon {
+  font-size: 16px;
+  color: #64748b;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.deal-edit-icon:hover {
+  background-color: #eff6ff;
+  color: #3b82f6;
+}
+
+.deal-add-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 14px;
+  color: #3b82f6;
+  transition: color 0.2s;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: 500;
+}
+
+.deal-add-button:hover {
+  color: #2563eb;
+  background: transparent;
+}
+
+.deal-add-button span {
+  font-size: 16px;
+  display: inline-block;
+}
+
+.deal-field-text {
+  flex: 1;
+  font-size: 14px;
+  color: #1e293b;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+  border: 1.5px solid transparent;
+  min-height: 40px;
+  box-sizing: border-box;
+  font-weight: 500;
+}
+
+.deal-field-text:hover {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.deal-field-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+  flex: 1;
+}
+
+.deal-field-display-highlighted {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 2px solid #fbbf24;
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.2);
+  cursor: default;
+}
+
+.deal-field-display-highlighted:hover .deal-field-text {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+.deal-field-text-highlighted {
+  background: transparent !important;
+  border: none !important;
+  color: #92400e !important;
+  font-weight: 600 !important;
+  padding: 0 !important;
+  min-height: auto !important;
+  cursor: default;
+}
+
+.deal-field-display:hover .deal-field-text {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.deal-field-with-icon-input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.deal-field-with-icon-input .deal-field-icon {
+  flex-shrink: 0;
+}
+
+.deal-field-with-icon-input .deal-field-input {
+  flex: 1;
+}
+
+.deal-field-value {
+  font-size: 14px;
+  color: #64748b;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+}
+
+.deal-field-row .deal-field-icon {
+  margin-right: 0;
+  flex-shrink: 0;
+}
+
+.deal-field-icon--material {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  min-width: 24px;
+}
+
+.deal-field-clickable {
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  display: inline-block;
+  min-width: 200px;
+  text-align: left;
+  border: 1.5px solid transparent;
+  min-height: 40px;
+  box-sizing: border-box;
+}
+
+.deal-field-clickable:hover {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.deal-field-placeholder {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.deal-source-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  background: #f1f5f9;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #334155;
+  font-weight: 500;
+}
+
+/* Date Picker Styles */
+.deal-date-input-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deal-date-picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 998;
+  background: transparent;
+}
+
+.deal-date-picker {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 999;
+  min-width: 300px;
+  padding: 20px;
+}
+
+.deal-date-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.deal-date-picker-nav {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #64748b;
+  transition: all 0.2s;
+}
+
+.deal-date-picker-nav:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.deal-date-picker-month {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #1e293b;
+}
+
+.deal-date-picker-dropdown {
+  font-size: 13px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.deal-date-picker-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.deal-date-picker-weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  padding: 8px 4px;
+}
+
+.deal-date-picker-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.deal-date-picker-day {
+  text-align: center;
+  padding: 10px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  color: #1e293b;
+}
+
+.deal-date-picker-day.other-month {
+  color: #cbd5e1;
+}
+
+.deal-date-picker-day.today {
+  border: 1.5px solid #3b82f6;
+  font-weight: 600;
+  background: #eff6ff;
+}
+
+.deal-date-picker-day.selected {
+  background: #fbbf24;
+  color: white;
+  font-weight: 600;
+}
+
+.deal-date-picker-day:hover:not(.selected) {
+  background: #f1f5f9;
+}
+
+.deal-date-picker-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.deal-date-picker-clear,
+.deal-date-picker-today {
+  background: transparent;
+  border: none;
+  color: #3b82f6;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+
+.deal-date-picker-clear:hover,
+.deal-date-picker-today:hover {
+  background: #f1f5f9;
+}
+
+/* Deals Section */
+.deals-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deals-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.deals-value {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Right Main Content */
+.deal-detail-right {
+  flex: 0 0 70%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  overflow-y: auto;
+  padding: 0;
+}
+
+/* Tabs */
+.deal-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #e2e8f0;
+  padding: 0 16px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.deal-tab {
+  padding: 14px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  color: #64748b;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  margin-bottom: -2px;
+  font-weight: 500;
+}
+
+.deal-tab:hover {
+  color: #1e293b;
+  background: #f8fafc;
+}
+
+.deal-tab.active {
+  color: #3b82f6;
+  border-bottom-color: #3b82f6;
+  font-weight: 600;
+}
+
+/* Activity Input Area */
+.deal-activity-input-area {
+  padding: 24px;
+  min-height: 200px;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.deal-activity-placeholder {
+  width: 100%;
+  min-height: 150px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.deal-activity-placeholder:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* Deal Notes editor inside Notes tab */
+.deal-notes-editor {
+  width: 100%;
+  min-height: 150px;
+  border-radius: 12px;
+  padding: 16px 18px 14px;
+  background: #fffbeb;
+  border: 1px solid #facc15;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.deal-notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.deal-notes-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #854d0e;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.deal-notes-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(248, 250, 252, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  font-size: 11px;
+  color: #64748b;
+}
+
+.deal-notes-textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  border-radius: 10px;
+  border: 1px solid #fed7aa;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1f2937;
+  background: #fffbeb;
+  outline: none;
+}
+
+.deal-notes-textarea::placeholder {
+  color: #9ca3af;
+}
+
+.deal-notes-textarea:focus {
+  border-color: #fb923c;
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.3);
+}
+
+.deal-notes-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.deal-notes-hint {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.deal-notes-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.deal-activity-placeholder:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  color: #3b82f6;
+}
+
+/* Focus Section */
+.deal-focus-section {
+  padding: 24px;
+  border-top: 1px solid #e2e8f0;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.deal-focus-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.deal-focus-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: #1e293b;
+}
+
+.deal-expand-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.deal-focus-content {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.deal-schedule-button {
+  margin-top: 16px;
+  padding: 10px 20px;
+  background: #fbbf24;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.deal-schedule-button:hover {
+  background: #f59e0b;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+/* History Section */
+.deal-history-section {
+  padding: 24px;
+  border-top: 1px solid #e2e8f0;
+  flex: 1;
+  background: #ffffff;
+}
+
+.deal-history-header {
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.deal-history-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: #1e293b;
+  user-select: none;
+}
+
+.deal-history-content {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Activity List Styles */
+.deal-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deal-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  position: relative;
+  z-index: 1;
+}
+
+.deal-activity-item.menu-open {
+  z-index: 100;
+}
+
+.deal-activity-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+  z-index: 2;
+}
+
+.deal-activity-item.deal-activity-today {
+  background: #f0fdf4;
+  border-color: #f472b6;
+  border-width: 2px;
+}
+
+.deal-activity-item.deal-activity-past {
+  background: #fef2f2;
+  border-color: #ef4444;
+  border-width: 1px;
+  opacity: 0.9;
+}
+
+.deal-activity-item.deal-activity-future {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.deal-activity-checkbox {
+  display: flex;
+  align-items: center;
+  padding-top: 2px;
+}
+
+.deal-activity-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 2px solid #cbd5e1;
+  background: white;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.deal-activity-checkbox input[type="checkbox"]:hover {
+  border-color: #94a3b8;
+}
+
+.deal-activity-checkbox input[type="checkbox"]:checked {
+  background: #f472b6;
+  border-color: #f472b6;
+}
+
+.deal-activity-checkbox input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.deal-activity-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  padding-top: 2px;
+  color: #ef4444;
+  font-weight: bold;
+  width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deal-activity-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.deal-activity-subject {
+  font-weight: 600;
+  font-size: 15px;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.deal-activity-notes {
+  margin: 4px 0 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #374151;
+  background: #fef3c7; /* soft yellow, sticky-note style */
+  border-radius: 8px;
+  border: 1px solid #fde68a;
+  white-space: pre-wrap; /* preserve line breaks */
+}
+
+.deal-activity-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.deal-activity-date,
+.deal-activity-time,
+.deal-activity-manager,
+.deal-activity-person,
+.deal-activity-org,
+.deal-activity-deal {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.deal-activity-separator {
+  color: #cbd5e1;
+  margin: 0 6px;
+}
+
+.deal-activity-person-icon {
+  font-size: 14px;
+  filter: grayscale(0%);
+  opacity: 1;
+  margin-right: 2px;
+}
+
+.deal-activity-time-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.deal-activity-org-icon {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  width: 16px;
+  height: 14px;
+  margin-right: 2px;
+}
+
+.icon-org-buildings {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 100%;
+}
+
+.icon-building-left {
+  position: relative;
+  width: 7px;
+  height: 12px;
+  border: 1.5px solid #64748b;
+  border-radius: 1px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  padding: 1px;
+}
+
+.icon-building-left .icon-window {
+  width: 2px;
+  height: 2px;
+  background: #64748b;
+  border-radius: 0.5px;
+}
+
+.icon-building-right {
+  position: relative;
+  width: 5px;
+  height: 9px;
+  border: 1.5px solid #64748b;
+  border-radius: 1px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 1px;
+}
+
+.icon-building-right .icon-line {
+  width: 100%;
+  height: 0.8px;
+  background: #64748b;
+  border-radius: 0.5px;
+}
+
+.deal-activity-deal-icon {
+  font-size: 14px;
+  color: #1e293b;
+  font-weight: 600;
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.deal-activity-menu-container {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.deal-activity-menu {
+  font-size: 18px;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.deal-activity-menu:hover {
+  color: #1e293b;
+  background: #f1f5f9;
+}
+
+.deal-activity-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10001;
+  min-width: 180px;
+  overflow: hidden;
+  display: block;
+}
+
+.deal-activity-menu-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #334155;
+  transition: background-color 0.15s;
+}
+
+.deal-activity-menu-item:hover {
+  background-color: #f1f5f9;
+}
+
+.deal-activity-menu-item:not(:last-child) {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* History List Styles */
+.deal-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  padding-left: 24px;
+}
+
+.deal-history-list::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.deal-history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  position: relative;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+}
+
+.deal-history-item.menu-open {
+  z-index: 100;
+}
+
+.deal-history-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+  z-index: 2;
+}
+
+.deal-history-item.deal-activity-today {
+  background: #f0fdf4;
+  border-color: #f472b6;
+  border-width: 2px;
+}
+
+.deal-history-item.deal-activity-past {
+  background: #fef2f2;
+  border-color: #ef4444;
+  border-width: 1px;
+  opacity: 0.9;
+}
+
+.deal-history-item.deal-activity-future {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.deal-history-timeline {
+  position: absolute;
+  left: -24px;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deal-history-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #94a3b8;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px #e2e8f0;
+}
+
+.deal-history-checkbox {
+  display: flex;
+  align-items: center;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.deal-history-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 2px solid #cbd5e1;
+  background: white;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.deal-history-checkbox input[type="checkbox"]:hover {
+  border-color: #94a3b8;
+}
+
+.deal-history-checkbox input[type="checkbox"]:checked {
+  background: #f472b6;
+  border-color: #f472b6;
+}
+
+.deal-history-checkbox input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.deal-history-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  padding-top: 2px;
+  color: #ef4444;
+  font-weight: bold;
+  width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deal-history-content-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.deal-history-header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.deal-history-checkmark {
+  color: #f472b6;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.deal-history-subject {
+  font-weight: 600;
+  font-size: 15px;
+  color: #1e293b;
+}
+
+.deal-history-notes {
+  margin: 4px 0 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #374151;
+  background: #fef3c7;
+  border-radius: 8px;
+  border: 1px solid #fde68a;
+  white-space: pre-wrap;
+}
+
+.deal-history-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.deal-history-date,
+.deal-history-time,
+.deal-history-manager,
+.deal-history-person,
+.deal-history-org,
+.deal-history-deal {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.deal-history-separator {
+  color: #cbd5e1;
+  margin: 0 6px;
+}
+
+.deal-history-person-icon {
+  font-size: 14px;
+  filter: grayscale(0%);
+  opacity: 1;
+  margin-right: 2px;
+}
+
+.deal-history-time-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.deal-history-org-icon {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  width: 16px;
+  height: 14px;
+  margin-right: 2px;
+}
+
+.deal-history-org-icon .icon-org-buildings {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 100%;
+}
+
+.deal-history-org-icon .icon-building-left {
+  position: relative;
+  width: 7px;
+  height: 12px;
+  border: 1.5px solid #64748b;
+  border-radius: 1px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  padding: 1px;
+}
+
+.deal-history-org-icon .icon-building-left .icon-window {
+  width: 2px;
+  height: 2px;
+  background: #64748b;
+  border-radius: 0.5px;
+}
+
+.deal-history-org-icon .icon-building-right {
+  position: relative;
+  width: 5px;
+  height: 9px;
+  border: 1.5px solid #64748b;
+  border-radius: 1px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 1px;
+}
+
+.deal-history-org-icon .icon-building-right .icon-line {
+  width: 100%;
+  height: 0.8px;
+  background: #64748b;
+  border-radius: 0.5px;
+}
+
+.deal-history-deal-icon {
+  font-size: 14px;
+  color: #1e293b;
+  font-weight: 600;
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.deal-history-menu-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.deal-history-menu {
+  font-size: 18px;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.deal-history-menu:hover {
+  color: #1e293b;
+  background: #f1f5f9;
+}
+
+.deal-history-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 10000;
+  min-width: 180px;
+  margin-top: 4px;
+  overflow: hidden;
+  display: block;
+}
+
+.deal-history-menu-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #334155;
+  transition: background-color 0.15s;
+}
+
+.deal-history-menu-item:hover {
+  background-color: #f1f5f9;
+}
+
+.deal-history-menu-item:not(:last-child) {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Footer */
+.deal-detail-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.deal-cancel-button {
+  padding: 12px 24px;
+  background: white;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.deal-cancel-button:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.deal-cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.deal-save-button {
+  padding: 12px 24px;
+  background: #374151;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.deal-save-button:hover:not(:disabled) {
+  background: #1f2937;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.deal-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading and Error States */
+.deal-detail-loading,
+.deal-detail-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 18px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.deal-detail-error {
+  color: #ef4444;
+}
+
+/* Labels Dropdown */
+.deal-labels-container {
+  position: relative;
+  width: 100%;
+}
+
+.deal-labels-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 998;
+  background: transparent;
+}
+
+.deal-labels-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 999;
+  min-width: 300px;
+  max-width: 360px;
+  max-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.deal-labels-search {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 10px;
+}
+
+.deal-labels-search-icon {
+  font-size: 18px;
+  color: #64748b;
+}
+
+.deal-labels-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1e293b;
+  background: transparent;
+}
+
+.deal-labels-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.deal-labels-list {
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deal-label-item {
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.deal-label-item:hover {
+  opacity: 0.9;
+  transform: translateX(2px);
+}
+
+.deal-label-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.deal-label-badge {
+  padding: 6px 14px;
+  border-radius: 6px;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  flex: 1;
+  text-align: left;
+}
+
+.deal-label-placeholder {
+  color: #94a3b8;
+  font-size: 14px;
+  flex: 1;
+  text-align: left;
+}
+
+.deal-label-chevron {
+  color: #64748b;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.deal-add-label-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border: none;
+  border-top: 1px solid #f1f5f9;
+  background: transparent;
+  color: #3b82f6;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: left;
+  border-radius: 0 0 12px 12px;
+}
+
+.deal-add-label-button:hover {
+  background: #f8fafc;
+}
+
+.deal-add-label-button span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* New Label Modal */
+.deal-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.deal-new-label-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  z-index: 1001;
+  min-width: 420px;
+  max-width: 520px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25);
+}
+
+.deal-modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 24px 0;
+}
+
+.deal-modal-field {
+  margin-bottom: 24px;
+}
+
+.deal-modal-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 10px;
+}
+
+.deal-modal-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s;
+  color: #1e293b;
+}
+
+.deal-modal-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.deal-modal-input::placeholder {
+  color: #94a3b8;
+}
+
+.deal-color-picker {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.deal-color-option {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  padding: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.deal-color-option:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.deal-color-option.selected {
+  border-color: #1e293b;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px #1e293b;
+}
+
+.deal-color-checkmark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.deal-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.deal-modal-cancel {
+  padding: 10px 20px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.deal-modal-cancel:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.deal-modal-save {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #374151;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.deal-modal-save:hover:not(:disabled) {
+  background: #1f2937;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.deal-modal-save:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* Overview Section Styles */
+.deal-refresh-icon {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+}
+
+.deal-refresh-icon:hover {
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+.deal-info-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  margin-left: 8px;
+  cursor: help;
+  vertical-align: middle;
+  transition: all 0.2s;
+}
+
+.deal-info-icon:hover {
+  background-color: #cbd5e1;
+  color: #475569;
+}
+
+/* Won at row: value + edit icon aligned with other field rows (Created, Updated) */
+.deal-field-row-won-at .deal-field-won-at-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.deal-field-won-at-value .deal-field-input-datetime {
+  max-width: 220px;
+  min-width: 180px;
+}
+
+.deal-field-won-at-value .deal-field-inline-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Lost at row: value + edit icon aligned with other field rows (Created, Updated) */
+.deal-field-row-lost-at .deal-field-lost-at-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.deal-field-lost-at-value .deal-field-input-datetime {
+  max-width: 220px;
+  min-width: 180px;
+}
+
+.deal-field-lost-at-value .deal-field-inline-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.deal-field-value-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  min-width: 150px;
+  max-width: 200px;
+}
+
+.deal-field-value {
+  font-size: 14px;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.deal-progress-bar {
+  width: 80%;
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.deal-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 100%);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Scrollbar Styling */
+.deal-detail-left::-webkit-scrollbar,
+.deal-detail-right::-webkit-scrollbar {
+  width: 8px;
+}
+
+.deal-detail-left::-webkit-scrollbar-track,
+.deal-detail-right::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+.deal-detail-left::-webkit-scrollbar-thumb,
+.deal-detail-right::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.deal-detail-left::-webkit-scrollbar-thumb:hover,
+.deal-detail-right::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Toast Notification Styles */
+.deal-detail-toast-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 100000;
+  padding-top: 100px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.deal-detail-toast {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 0;
+  max-width: 520px;
+  width: 90%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-left: 4px solid #DC2626;
+  overflow: hidden;
+  min-height: 72px;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.deal-detail-toast-icon-wrapper {
+  flex-shrink: 0;
+  padding: 20px 16px 20px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.deal-detail-toast-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.deal-detail-toast-content {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 16px 20px 0;
+  display: flex;
+  align-items: center;
+}
+
+.deal-detail-toast-message {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+.deal-detail-toast-close {
+  background: none;
+  border: none;
+  color: #6B7280;
+  cursor: pointer;
+  padding: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  margin: 0 12px 0 0;
+}
+
+.deal-detail-toast-close:hover {
+  background: #F3F4F6;
+  color: #374151;
+}
+
+.deal-detail-toast-close:active {
+  background: #E5E7EB;
+  transform: scale(0.95);
+}
+
+.deal-detail-toast-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.deal-detail-toast-success {
+  border-left-color: #ec4899;
+}
+
+.deal-detail-toast-success .deal-detail-toast-icon-wrapper {
+  background: #ECFDF5;
+}
+
+.deal-detail-toast-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 0;
+}
+
+.deal-detail-toast-ok-btn {
+  background: #ec4899;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.deal-detail-toast-ok-btn:hover {
+  background: #be185d;
+}
+
+.deal-detail-toast-ok-btn:active {
+  background: #047857;
+  transform: scale(0.98);
+}
+
+/* Won Deal Edit Request Modal */
+.deal-detail-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(30, 41, 59, 0.35), rgba(2, 6, 23, 0.62));
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100000;
+  padding: 24px;
+}
+
+.deal-won-edit-modal {
+  width: min(1060px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  display: flex;
+  flex-direction: column;
+}
+
+.deal-won-edit-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid #edf2f7;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.deal-won-edit-modal-header h3 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.deal-won-edit-modal-close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d6deea;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.deal-won-edit-modal-close:hover {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #4338ca;
+}
+
+.deal-won-edit-modal-close:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.deal-won-edit-modal-body {
+  padding: 16px 22px 18px;
+  overflow-y: auto;
+  background: transparent;
+}
+
+.deal-won-edit-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.deal-won-edit-form-group-full {
+  margin-bottom: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #e6edf6;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.deal-won-edit-form-group-flat {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.deal-won-edit-label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.deal-won-edit-input {
+  width: 100%;
+  border: 1px solid #d7e0ec;
+  border-radius: 12px;
+  padding: 12px 13px;
+  font-size: 14px;
+  color: #0f172a;
+  background: #ffffff;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.deal-won-edit-form-grid .city-autocomplete-wrapper {
+  width: 100%;
+}
+
+.deal-won-edit-form-grid .city-autocomplete-wrapper.deal-won-edit-input {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.deal-won-edit-form-grid .city-autocomplete-wrapper .city-autocomplete-input,
+.deal-won-edit-form-grid .city-autocomplete-wrapper .deal-won-edit-input {
+  width: 100%;
+  border: 1px solid #d7e0ec;
+  border-radius: 12px;
+  padding: 12px 13px;
+  font-size: 14px;
+  color: #0f172a;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.deal-won-edit-form-grid .city-autocomplete-wrapper .city-autocomplete-input:focus,
+.deal-won-edit-form-grid .city-autocomplete-wrapper .deal-won-edit-input:focus {
+  outline: none;
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+}
+
+.deal-won-edit-input:focus {
+  outline: none;
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+}
+
+.deal-won-edit-input:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+.deal-won-edit-autocomplete .venue-autocomplete-input {
+  width: 100%;
+  border: 1px solid #d7e0ec;
+  border-radius: 12px;
+  padding: 12px 13px;
+  font-size: 14px;
+  color: #0f172a;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.deal-won-edit-autocomplete .venue-autocomplete-input:focus {
+  outline: none;
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+}
+
+.deal-won-edit-modal .venue-autocomplete-suggestions,
+.deal-won-edit-modal .city-autocomplete-suggestions {
+  z-index: 100002;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+}
+
+.deal-won-edit-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deal-won-edit-event-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.deal-won-edit-event-add,
+.deal-won-edit-event-remove {
+  margin-top: 8px;
+  border: 1px solid #dbe3ee;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deal-won-edit-event-remove {
+  margin-top: 0;
+}
+
+.deal-won-edit-event-row .deal-won-edit-input:disabled {
+  background: #eef2f7;
+  color: #475569;
+  border-color: #d5deea;
+  cursor: not-allowed;
+}
+
+.deal-won-edit-label-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.deal-won-edit-label-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.deal-won-edit-label-chip-remove {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.deal-won-edit-label-empty {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.deal-won-edit-readonly-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.deal-won-edit-readonly-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.deal-won-edit-readonly-key {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.deal-won-edit-readonly-value {
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.deal-won-edit-event-add:hover,
+.deal-won-edit-event-remove:hover {
+  background: #f8fafc;
+}
+
+.deal-won-edit-modal-actions {
+  position: sticky;
+  bottom: 0;
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 6px 4px;
+  background: linear-gradient(180deg, rgba(248, 251, 255, 0) 0%, rgba(248, 251, 255, 0.95) 34%);
+  border-top: 1px solid #eaf0f8;
+}
+
+.deal-won-edit-secondary-btn,
+.deal-won-edit-primary-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 140px;
+}
+
+.deal-won-edit-secondary-btn {
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #d4dde8;
+}
+
+.deal-won-edit-primary-btn {
+  background: linear-gradient(90deg, #ec4899 0%, #fb7185 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(236, 72, 153, 0.34);
+}
+
+.deal-won-edit-secondary-btn:disabled,
+.deal-won-edit-primary-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .deal-detail-main {
+    flex-direction: column;
+  }
+
+  .deal-detail-left,
+  .deal-detail-right {
+    flex: 0 0 auto;
+    max-height: 50vh;
+  }
+
+  .deal-won-edit-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .deal-won-edit-event-row {
+    grid-template-columns: 1fr;
+  }
+
+  .deal-won-edit-readonly-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* —— Budget & value (deal detail sidebar) —— */
+.deal-budget-value-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.deal-budget-value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.deal-budget-value-label {
+  color: #64748b;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.deal-budget-value-amount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 0;
+}
+
+.deal-budget-value-amount--primary {
+  color: #0f172a;
+}
+
+.deal-budget-value-amount--budget {
+  color: #1d4ed8;
+}
+
+.deal-budget-value-amount--value {
+  color: #0f766e;
+}
+
+.deal-budget-value-services {
+  margin-top: 4px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.deal-budget-value-services-title {
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+  background: linear-gradient(180deg, #fafafa 0%, #f3f4f6 100%);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.deal-budget-value-service-block {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.deal-budget-value-service-block:last-of-type {
+  border-bottom: none;
+}
+
+.deal-budget-value-service-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.deal-budget-value-service-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  min-width: 0;
+}
+
+.deal-budget-value-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.deal-budget-value-pill--open {
+  background: #fff;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+}
+
+.deal-budget-value-pill--won {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.deal-budget-value-pill--lost {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.deal-budget-value-service-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+
+.deal-budget-value-metric-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.deal-budget-value-metric-label {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9ca3af;
+}
+
+.deal-budget-value-metric-value {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.deal-budget-value-metric-value--budget {
+  color: #1d4ed8;
+}
+
+.deal-budget-value-metric-value--value {
+  color: #0f766e;
+}
+
+.deal-budget-value-totals {
+  padding: 10px 12px;
+  background: #fafafa;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deal-budget-value-totals .deal-budget-value-row {
+  font-size: 12px;
+}
+

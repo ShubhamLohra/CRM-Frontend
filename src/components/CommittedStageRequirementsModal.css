@@ -1,0 +1,210 @@
+.committed-stage-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 16px;
+}
+
+.committed-stage-modal {
+  width: 100%;
+  max-width: 620px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #e5e7eb;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.committed-stage-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  color: #111827;
+}
+
+.committed-stage-helper {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.committed-stage-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.committed-stage-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.committed-stage-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.committed-stage-checkboxes {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.committed-stage-service-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+}
+
+.committed-stage-service-option.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.committed-stage-service-option:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.committed-stage-whatsapp-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.committed-stage-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.committed-stage-field-label {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.committed-stage-input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.committed-stage-input-readonly {
+  background: #f3f4f6;
+  color: #111827;
+  cursor: default;
+}
+
+.committed-stage-field-hint {
+  margin: 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.committed-stage-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.committed-stage-cancel-btn,
+.committed-stage-submit-btn {
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+}
+
+.committed-stage-cancel-btn {
+  background: #fff;
+  color: #374151;
+}
+
+.committed-stage-submit-btn {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.committed-stage-submit-btn:disabled,
+.committed-stage-cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.committed-stage-error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.committed-stage-venue-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 4px;
+  z-index: 10001;
+}
+
+.committed-stage-venue-suggestion-item {
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #374151;
+  transition: background-color 0.15s;
+}
+
+.committed-stage-venue-suggestion-item:hover {
+  background-color: #f3f4f6;
+}
+
+.committed-stage-venue-suggestion-main {
+  font-weight: 500;
+  color: #111827;
+}
+
+.committed-stage-venue-suggestion-secondary {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
